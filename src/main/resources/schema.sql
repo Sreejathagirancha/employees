@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS employee (
+    emp_Id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    first_Name VARCHAR(255) NOT NULL,
+    last_Name  VARCHAR(255) NOT NULL,
+    designation VARCHAR(255) NOT NULL
+    
+);

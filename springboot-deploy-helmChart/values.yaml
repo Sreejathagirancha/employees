@@ -1,0 +1,11 @@
+replicaCount: 1
+
+image:
+  repository: image-registry.openshift-image-registry.svc:5000/thagirancha-sreeja-dev/springboot-app
+  tag: latest
+
+service:
+  name: my-springbootapp-service
+
+route:
+  name: my-springbootapp-route

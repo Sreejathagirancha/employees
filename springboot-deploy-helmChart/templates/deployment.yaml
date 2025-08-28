@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }} # number of desired pod replicas
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}  # labels for the pods created, match with selector
+    spec:
+      containers:
+      - name: demo-container
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        ports: # port the container exposes
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: my-config
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+          - name: demo-storage
+            mountPath: /mnt/data
+      volumes:
+        - name: demo-storage
+          persistentVolumeClaim:
+            claimName: demo-pvc
+ 

@@ -1,0 +1,10 @@
+INSERT INTO Employee(first_Name, last_Name, designation) VALUES('sreeja', 'thagirancha', 'analyst');
+INSERT INTO Employee(first_Name, last_Name, designation) VALUES('samyuktha', 'thippani', 'consultant');
+INSERT INTO Employee(first_Name, last_Name, designation) VALUES('ruchitha', 'kunta', 'software engineer');
+INSERT INTO Employee(first_Name, last_Name, designation) VALUES('sanjana', 'berugu', 'developer');
+INSERT INTO Employee(first_Name, last_Name, designation) VALUES('divya', 'kandula', 'tester');
+INSERT INTO Employee(first_Name, last_Name, designation) VALUES('harika', 'reddy', 'analyst');
+INSERT INTO Employee(first_Name, last_Name, designation) VALUES('keerthi', 'gurram', 'consultant');
+INSERT INTO Employee(first_Name, last_Name, designation) VALUES('nikhitha', 'maddela', 'developer');
+INSERT INTO Employee(first_Name, last_Name, designation) VALUES('anusha', 'goli', 'software engineer');
+INSERT INTO Employee(first_Name, last_Name, designation) VALUES('bhavana', 'kolli', 'tester');

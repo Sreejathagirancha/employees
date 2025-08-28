@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h2>Employee Login</h2>
+
+    <!-- Login Form -->
+    <form th:action="@{/login}" method="post">
+        <label>Employee ID:</label>
+        <input type="number" name="empId" required><br>
+
+        <label>First Name (Password):</label>
+        <input type="text" name="password" required><br>
+
+        <input type="submit" value="Login">
+
+        <p th:if="${error}" style="color:red" th:text="${error}"></p>
+    </form>
+
+    <br><br>
+
+    <!-- Create New Employee Button -->
+    <form th:action="@{/create}" method="get">
+        <button type="submit">Create New Employee</button>
+    </form>
+</body>
+</html>

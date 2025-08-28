@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h2>Welcome, <span th:text="${employee.firstName}"></span>!</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Designation</th>
+        </tr>
+        <tr>
+            <td th:text="${employee.empId}"></td>
+            <td th:text="${employee.firstName}"></td>
+            <td th:text="${employee.lastName}"></td>
+            <td th:text="${employee.designation}"></td>
+        </tr>
+    </table>
+
+    <br><br>
+
+    <!-- Buttons to navigate -->
+    <form th:action="@{/create}" method="get" style="display:inline;">
+        <button type="submit">Create New Employee</button>
+    </form>
+
+    <form th:action="@{/login/employees}" method="get" style="display:inline;">
+        <button type="submit">Fetch All Employees</button>
+    </form>
+</body>
+</html>
